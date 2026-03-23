@@ -173,10 +173,5 @@ Calculates total revenue for each category.
 
 ---
 
-## Notes
-- All queries are designed for an E-commerce system.
-- Use `status = 'delivered'` to include only completed orders.
-- Consider adding indexes on:
-  - `order_date`
-  - `customer_id`
+tomer_id`
   - `product_id`
