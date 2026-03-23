@@ -1,8 +1,31 @@
-# E-Commerce
----
-### ERD diagram
+# E-Commerce System
 
-![Sequence diagram](https://github.com/AmrElhady11/E-Commerce/blob/main/images/E-commerceERD.png)
+## Overview
+This project represents a simple E-Commerce database system designed to manage customers, products, categories, and orders. It demonstrates how relational database design can support real-world business operations and how SQL queries can be used to extract meaningful insights.
+
+The system includes:
+- Customer management
+- Product and category organization
+- Order processing
+- Sales and analytics reporting
+
+---
+
+## ERD Diagram
+
+![ERD Diagram](https://github.com/AmrElhady11/E-Commerce/blob/main/images/E-commerceERD.png)
+
+---
+
+## Database Entities
+
+- **Customer**: Stores customer information such as name, email, and account details.
+- **Orders**: Represents customer purchases with total amount and status.
+- **Order Details**: Stores detailed information for each product within an order (quantity, price).
+- **Product**: Stores product data including name, price, and stock.
+- **Category**: Organizes products into groups.
+
+---
 
 # SQL Reports & Analytics
 
@@ -15,7 +38,7 @@ WHERE o.order_date BETWEEN '2023-12-01 00:00:00' AND '2023-12-01 23:59:59';
 ```
 
 ### Description
-Calculates the total revenue for a specific day.
+Calculates the total revenue generated in a specific day.
 
 ### Sample Output
 
@@ -56,7 +79,7 @@ Retrieves the top selling products in December based on total sales value.
 
 ```sql
 SELECT c.customer_id,
-       CONCAT(c.first_name, c.last_name) AS full_name,
+       CONCAT(c.first_name, ' ', c.last_name) AS full_name,
        c.email,
        SUM(o.total_amount) AS total_palced_orders_amount
 FROM customer c
@@ -73,10 +96,10 @@ Identifies customers who spent more than 100 during December.
 
 ### Sample Output
 
-| customer_id | full_name   | email            | total_palced_orders_amount |
-|-------------|------------|------------------|----------------------------|
-| 1           | Ahmed Ali  | ahmed@mail.com   | 1500                       |
-| 2           | Sara Hassan| sara@mail.com    | 900                        |
+| customer_id | full_name    | email            | total_palced_orders_amount |
+|-------------|-------------|------------------|----------------------------|
+| 1           | Ahmed Ali   | ahmed@mail.com   | 1500                       |
+| 2           | Sara Hassan | sara@mail.com    | 900                        |
 
 ---
 
@@ -138,7 +161,7 @@ WHERE p.stock_quantity < 10;
 ```
 
 ### Description
-Finds products with stock quantity less than 10.
+Finds products with low stock (less than 10 items).
 
 ### Sample Output
 
@@ -162,7 +185,7 @@ GROUP BY c.category_id;
 ```
 
 ### Description
-Calculates total revenue for each category.
+Calculates total revenue generated for each category.
 
 ### Sample Output
 
@@ -172,3 +195,4 @@ Calculates total revenue for each category.
 | 2           | Clothing     | 45000         |
 
 ---
+
