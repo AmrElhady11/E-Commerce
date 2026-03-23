@@ -172,6 +172,3 @@ Calculates total revenue for each category.
 | 2           | Clothing     | 45000         |
 
 ---
-
-tomer_id`
-  - `product_id`
